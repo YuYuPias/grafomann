@@ -91,3 +91,57 @@
 .lightbox-arrow:hover {
     color: #fff4dc;
 }
+
+/* Кадр и подпись идут друг за другом.
+   Без подписи сохраняется исходное расположение кадра. */
+
+.lightbox:has(.lightbox-caption:not(:empty)) {
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 20px 0 72px;
+}
+
+.lightbox:has(.lightbox-caption:not(:empty)) img {
+    flex: 0 1 auto;
+    min-height: 0;
+}
+
+.lightbox-caption {
+    flex: 0 0 auto;
+    margin: 10px 0 0;
+    width: 85%;
+    text-align: center;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: normal;
+    line-height: 1.4;
+    color: #aaa;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+
+.lightbox-caption:empty {
+    display: none;
+}
+
+/* При увеличении скрываем текст, сохраняя место под ним. */
+.lightbox img[style*="scale("]:not([style*="scale(1)"]) ~ .lightbox-caption {
+    visibility: hidden;
+}
+
+@media (max-width: 800px) {
+    .lightbox-caption {
+        font-size: 0.8rem;
+        width: 90%;
+    }
+}
+
+/* Контраст стрелок на светлых фотографиях */
+
+@media (max-width: 800px) {
+    .lightbox-arrow {
+        text-shadow:
+            0 0 3px rgba(0, 0, 0, 0.9),
+            0 0 8px rgba(0, 0, 0, 0.7);
+    }
+}

@@ -20,6 +20,12 @@
         return;
     }
 
+    // Одна подпись для всех фотографий на странице.
+    const caption = document.createElement('div');
+    caption.className = 'lightbox-caption';
+    caption.setAttribute('aria-live', 'polite');
+    lightbox.appendChild(caption);
+
     const MIN_SCALE = 1;
     const MAX_SCALE = 4;
     const ZOOM_STEP = 0.5;
@@ -175,8 +181,12 @@
             currentIndex = 0;
         }
 
-        lightboxImage.src =
-            galleryLinks[currentIndex].href;
+        const link = galleryLinks[currentIndex];
+        const photo = link.querySelector('img');
+
+        lightboxImage.src = link.href;
+        lightboxImage.alt = photo?.alt ?? '';
+        caption.textContent = photo?.title.trim() ?? '';
 
         resetView();
         openLightbox();
